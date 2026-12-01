@@ -45,7 +45,7 @@
     "@types/node": "^24.0.0",
     "@vitest/coverage-v8": "^4.1.9",
     "prettier": "^3.0.0",
-    "semantic-release": "^25.0.0",
+    "semantic-release": "^26.0.0",
     "tsx": "^4.22.4",
     "typescript": "^7.0.0",
     "vitest": "^4.1.9"
