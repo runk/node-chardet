@@ -11,7 +11,8 @@ export default class Ascii implements Recogniser {
 
     for (let i = 0; i < det.rawLen; i++) {
       const b = input[i];
-      if (b < 32 || b > 126) {
+      const isTextWhitespace = b >= 0x09 && b <= 0x0d;
+      if ((b < 32 && !isTextWhitespace) || b > 126) {
         return match(det, this, 0);
       }
     }
