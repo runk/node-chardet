@@ -9,7 +9,11 @@ const preparedSBCSModels = prepareSBCSModels(
 );
 
 export function analyseGeneratedSBCS(context: Context): Match[] {
-  let confidenceCeiling = 1;
+  // NUL bytes are weak evidence for a single-byte text encoding and are
+  // common in UTF-16/32. Keep an otherwise strong SBCS model from outranking
+  // the Unicode recognisers on short, BOM-less input.
+  let confidenceCeiling =
+    context.inputLen === 0 ? 1 : 1 - context.byteStats[0] / context.inputLen;
   return scoreSBCS(context.inputBytes, preparedSBCSModels, context.c1Bytes)
     .filter((value) => value.confidence > 0)
     .map(({ encoding, language, confidence }) => {

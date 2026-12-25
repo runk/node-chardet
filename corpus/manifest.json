@@ -1,45 +1,370 @@
 {
   "encodings": [
     {
+      "name": "ASCII",
+      "iconv": "ASCII",
+      "model": false,
+      "fixtures": [
+        {
+          "language": "en",
+          "split": "validation",
+          "document": "ascii",
+          "path": "src/test/data/encodings/ascii"
+        }
+      ]
+    },
+    {
+      "name": "ISO-2022-JP",
+      "iconv": "ISO-2022-JP",
+      "model": false,
+      "fixtures": [
+        {
+          "language": "ja",
+          "split": "validation",
+          "document": "iso2022jp",
+          "path": "src/test/data/encodings/iso2022jp"
+        }
+      ]
+    },
+    {
+      "name": "ISO-2022-KR",
+      "iconv": "ISO-2022-KR",
+      "model": false,
+      "fixtures": [
+        {
+          "language": "ko",
+          "split": "validation",
+          "document": "iso2022kr",
+          "path": "src/test/data/encodings/iso2022kr"
+        }
+      ]
+    },
+    {
+      "name": "ISO-2022-CN",
+      "iconv": "ISO-2022-CN",
+      "model": false,
+      "fixtures": [
+        {
+          "language": "zh",
+          "split": "validation",
+          "document": "iso2022cn",
+          "path": "src/test/data/encodings/iso2022cn"
+        }
+      ]
+    },
+    {
+      "name": "UTF-8",
+      "iconv": "UTF-8",
+      "model": false,
+      "fixtures": [
+        {
+          "language": "en",
+          "split": "validation",
+          "document": "utf8",
+          "path": "src/test/data/encodings/utf8"
+        }
+      ]
+    },
+    {
+      "name": "UTF-16BE",
+      "iconv": "UTF-16BE",
+      "model": false,
+      "fixtures": [
+        {
+          "language": "en",
+          "split": "validation",
+          "document": "utf16be",
+          "path": "src/test/data/encodings/utf16be"
+        }
+      ]
+    },
+    {
+      "name": "UTF-16LE",
+      "iconv": "UTF-16LE",
+      "model": false,
+      "fixtures": [
+        {
+          "language": "en",
+          "split": "validation",
+          "document": "utf16le",
+          "path": "src/test/data/encodings/utf16le"
+        }
+      ]
+    },
+    {
+      "name": "UTF-32BE",
+      "iconv": "UTF-32BE",
+      "model": false,
+      "fixtures": [
+        {
+          "language": "en",
+          "split": "validation",
+          "document": "utf32be",
+          "path": "src/test/data/encodings/utf32be"
+        }
+      ]
+    },
+    {
+      "name": "UTF-32LE",
+      "iconv": "UTF-32LE",
+      "model": false,
+      "fixtures": [
+        {
+          "language": "en",
+          "split": "validation",
+          "document": "utf32le",
+          "path": "src/test/data/encodings/utf32le"
+        }
+      ]
+    },
+    {
       "name": "ISO-8859-1",
       "iconv": "ISO-8859-1",
-      "languages": ["da", "de", "en", "es", "fr", "it", "nl", "no", "pt", "sv"]
+      "languages": ["da", "de", "en", "es", "fr", "it", "nl", "no", "pt", "sv"],
+      "fixtures": [
+        {
+          "language": "en",
+          "split": "validation",
+          "document": "iso88591-en",
+          "path": "src/test/data/encodings/iso88591_en"
+        }
+      ]
     },
     {
       "name": "ISO-8859-2",
       "iconv": "ISO-8859-2",
       "languages": ["cs", "hu", "pl", "ro"],
-      "sourceReplacements": { "Ș": "Ş", "ș": "ş", "Ț": "Ţ", "ț": "ţ" }
+      "sourceReplacements": { "Ș": "Ş", "ș": "ş", "Ț": "Ţ", "ț": "ţ" },
+      "fixtures": [
+        {
+          "language": "cs",
+          "split": "validation",
+          "document": "iso88592-cs",
+          "path": "src/test/data/encodings/iso88592_cs"
+        }
+      ]
     },
-    { "name": "ISO-8859-5", "iconv": "ISO-8859-5", "languages": ["ru"] },
-    { "name": "ISO-8859-6", "iconv": "ISO-8859-6", "languages": ["ar"] },
-    { "name": "ISO-8859-7", "iconv": "ISO-8859-7", "languages": ["el"] },
-    { "name": "ISO-8859-8", "iconv": "ISO-8859-8", "languages": ["he"] },
-    { "name": "ISO-8859-9", "iconv": "ISO-8859-9", "languages": ["tr"] },
+    {
+      "name": "ISO-8859-5",
+      "iconv": "ISO-8859-5",
+      "languages": ["ru"],
+      "fixtures": [
+        {
+          "language": "ru",
+          "split": "validation",
+          "document": "iso88595-ru",
+          "path": "src/test/data/encodings/iso88595_ru"
+        }
+      ]
+    },
+    {
+      "name": "ISO-8859-6",
+      "iconv": "ISO-8859-6",
+      "languages": ["ar"],
+      "fixtures": [
+        {
+          "language": "ar",
+          "split": "validation",
+          "document": "iso88596-ar",
+          "path": "src/test/data/encodings/iso88596_ar"
+        }
+      ]
+    },
+    {
+      "name": "ISO-8859-7",
+      "iconv": "ISO-8859-7",
+      "languages": ["el"],
+      "fixtures": [
+        {
+          "language": "el",
+          "split": "validation",
+          "document": "iso88597-el",
+          "path": "src/test/data/encodings/iso88597_el"
+        }
+      ]
+    },
+    {
+      "name": "ISO-8859-8",
+      "iconv": "ISO-8859-8",
+      "languages": ["he"],
+      "fixtures": [
+        {
+          "language": "he",
+          "split": "validation",
+          "document": "iso88598-he",
+          "path": "src/test/data/encodings/iso88598_he"
+        }
+      ]
+    },
+    {
+      "name": "ISO-8859-9",
+      "iconv": "ISO-8859-9",
+      "languages": ["tr"],
+      "fixtures": [
+        {
+          "language": "tr",
+          "split": "validation",
+          "document": "iso88599-tr",
+          "path": "src/test/data/encodings/iso88599_tr"
+        }
+      ]
+    },
     {
       "name": "windows-1250",
       "iconv": "WINDOWS-1250",
       "languages": ["cs", "hu", "pl", "ro"],
-      "sourceReplacements": { "Ș": "Ş", "ș": "ş", "Ț": "Ţ", "ț": "ţ" }
+      "sourceReplacements": { "Ș": "Ş", "ș": "ş", "Ț": "Ţ", "ț": "ţ" },
+      "fixtures": [
+        {
+          "language": "cs",
+          "split": "validation",
+          "document": "windows-1250",
+          "path": "src/test/data/encodings/windows_1250"
+        }
+      ]
     },
-    { "name": "windows-1251", "iconv": "WINDOWS-1251", "languages": ["ru"] },
+    {
+      "name": "windows-1251",
+      "iconv": "WINDOWS-1251",
+      "languages": ["ru"],
+      "fixtures": [
+        {
+          "language": "ru",
+          "split": "validation",
+          "document": "windows-1251",
+          "path": "src/test/data/encodings/windows_1251"
+        }
+      ]
+    },
     {
       "name": "windows-1252",
       "iconv": "WINDOWS-1252",
-      "languages": ["da", "de", "en", "es", "fr", "it", "nl", "no", "pt", "sv"]
+      "languages": ["da", "de", "en", "es", "fr", "it", "nl", "no", "pt", "sv"],
+      "fixtures": [
+        {
+          "language": "en",
+          "split": "validation",
+          "document": "windows-1252",
+          "path": "src/test/data/encodings/windows_1252"
+        }
+      ]
     },
-    { "name": "windows-1253", "iconv": "WINDOWS-1253", "languages": ["el"] },
-    { "name": "windows-1254", "iconv": "WINDOWS-1254", "languages": ["tr"] },
-    { "name": "windows-1255", "iconv": "WINDOWS-1255", "languages": ["he"] },
-    { "name": "windows-1256", "iconv": "WINDOWS-1256", "languages": ["ar"] },
+    {
+      "name": "windows-1253",
+      "iconv": "WINDOWS-1253",
+      "languages": ["el"],
+      "fixtures": [
+        {
+          "language": "el",
+          "split": "validation",
+          "document": "windows-1253",
+          "path": "src/test/data/encodings/windows_1253"
+        }
+      ]
+    },
+    {
+      "name": "windows-1254",
+      "iconv": "WINDOWS-1254",
+      "languages": ["tr"],
+      "fixtures": [
+        {
+          "language": "tr",
+          "split": "validation",
+          "document": "windows-1254",
+          "path": "src/test/data/encodings/windows_1254"
+        }
+      ]
+    },
+    {
+      "name": "windows-1255",
+      "iconv": "WINDOWS-1255",
+      "languages": ["he"],
+      "fixtures": [
+        {
+          "language": "he",
+          "split": "validation",
+          "document": "windows-1255",
+          "path": "src/test/data/encodings/windows_1255"
+        }
+      ]
+    },
+    {
+      "name": "windows-1256",
+      "iconv": "WINDOWS-1256",
+      "languages": ["ar"],
+      "fixtures": [
+        {
+          "language": "ar",
+          "split": "validation",
+          "document": "windows-1256",
+          "path": "src/test/data/encodings/windows_1256"
+        }
+      ]
+    },
     {
       "name": "windows-1257",
       "iconv": "WINDOWS-1257",
-      "languages": ["et", "lv", "lt"]
+      "languages": ["et", "lv", "lt"],
+      "fixtures": [
+        {
+          "language": "et",
+          "split": "validation",
+          "document": "windows-1257-et",
+          "path": "src/test/data/encodings/windows_1257_et"
+        },
+        {
+          "language": "lt",
+          "split": "validation",
+          "document": "windows-1257-lt",
+          "path": "src/test/data/encodings/windows_1257_lt"
+        },
+        {
+          "language": "lv",
+          "split": "validation",
+          "document": "windows-1257-lv",
+          "path": "src/test/data/encodings/windows_1257_lv"
+        }
+      ]
     },
-    { "name": "windows-1258", "iconv": "WINDOWS-1258", "languages": ["vi"] },
-    { "name": "windows-874", "iconv": "WINDOWS-874", "languages": ["th"] },
-    { "name": "KOI8-R", "iconv": "KOI8-R", "languages": ["ru"] },
+    {
+      "name": "windows-1258",
+      "iconv": "WINDOWS-1258",
+      "languages": ["vi"],
+      "fixtures": [
+        {
+          "language": "vi",
+          "split": "validation",
+          "document": "windows-1258",
+          "path": "src/test/data/encodings/windows_1258"
+        }
+      ]
+    },
+    {
+      "name": "windows-874",
+      "iconv": "WINDOWS-874",
+      "languages": ["th"],
+      "fixtures": [
+        {
+          "language": "th",
+          "split": "validation",
+          "document": "windows-874",
+          "path": "src/test/data/encodings/windows_874"
+        }
+      ]
+    },
+    {
+      "name": "KOI8-R",
+      "iconv": "KOI8-R",
+      "languages": ["ru"],
+      "fixtures": [
+        {
+          "language": "ru",
+          "split": "validation",
+          "document": "koi8r",
+          "path": "src/test/data/encodings/koi8r"
+        }
+      ]
+    },
     { "name": "KOI8-U", "iconv": "KOI8-U", "languages": ["uk"] },
     { "name": "IBM866", "iconv": "CP866", "languages": ["ru"] },
     { "name": "IBM855", "iconv": "CP855", "languages": ["ru", "sr"] },
@@ -57,32 +382,72 @@
       "name": "Shift_JIS",
       "iconv": "SHIFT_JIS",
       "languages": ["ja"],
-      "family": "multibyte"
+      "family": "multibyte",
+      "fixtures": [
+        {
+          "language": "ja",
+          "split": "validation",
+          "document": "shiftjis",
+          "path": "src/test/data/encodings/shiftjis"
+        }
+      ]
     },
     {
       "name": "EUC-JP",
       "iconv": "EUC-JP",
       "languages": ["ja"],
-      "family": "multibyte"
+      "family": "multibyte",
+      "fixtures": [
+        {
+          "language": "ja",
+          "split": "validation",
+          "document": "euc-jp",
+          "path": "src/test/data/encodings/euc_jp"
+        }
+      ]
     },
     {
       "name": "Big5",
       "iconv": "BIG5",
       "languages": ["zh"],
-      "family": "multibyte"
+      "family": "multibyte",
+      "fixtures": [
+        {
+          "language": "zh",
+          "split": "validation",
+          "document": "big5",
+          "path": "src/test/data/encodings/big5"
+        }
+      ]
     },
     {
       "name": "GB18030",
       "iconv": "GB18030",
       "languages": ["zh"],
-      "family": "multibyte"
+      "family": "multibyte",
+      "fixtures": [
+        {
+          "language": "zh",
+          "split": "validation",
+          "document": "gb18030",
+          "path": "src/test/data/encodings/gb18030"
+        }
+      ]
     },
     {
       "name": "EUC-KR",
       "iconv": "EUC-KR",
       "languages": ["ko"],
       "family": "multibyte",
-      "sourceReplacements": { "똠": "글", "뷁": "자" }
+      "sourceReplacements": { "똠": "글", "뷁": "자" },
+      "fixtures": [
+        {
+          "language": "ko",
+          "split": "validation",
+          "document": "euc-kr",
+          "path": "src/test/data/encodings/euc_kr"
+        }
+      ]
     },
     {
       "name": "CP949",

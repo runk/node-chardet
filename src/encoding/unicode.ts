@@ -1,6 +1,29 @@
 import type { Context, Recogniser } from '.';
 import match, { type Match, type EncodingName } from '../match';
 
+// UTF-16 without a BOM, the same rule as ICU (csrucode.cpp): read the first 30
+// bytes as UTF-16 and score the code units. Latin letters, spaces and line
+// feeds count for UTF-16. NULs count against it, they are common in UTF-32.
+// ICU also reports its starting score of 10 when nothing counted, which would
+// add both UTF-16 encodings to every result. Here that is no match.
+const utf16Confidence = (input: Uint8Array, high: 0 | 1): number => {
+  const bytesToCheck = Math.min(input.length, 30);
+  if (bytesToCheck < 4) return 0;
+
+  let confidence = 10;
+  for (let i = 0; i < bytesToCheck - 1; i += 2) {
+    const codeUnit = (input[i + high] << 8) | input[i + 1 - high];
+
+    if (codeUnit === 0) {
+      confidence -= 10;
+    } else if ((codeUnit >= 0x20 && codeUnit <= 0xff) || codeUnit === 0x0a) {
+      confidence += 10;
+    }
+    if (confidence === 0 || confidence === 100) break;
+  }
+  return confidence > 10 ? confidence / 100 : 0;
+};
+
 /**
  * This class matches UTF-16 and UTF-32, both big- and little-endian. The
  * BOM will be used if it is present.
@@ -21,8 +44,8 @@ export class UTF_16BE implements Recogniser {
       return match(det, this, 1);
     }
 
-    // TODO: Do some statistics to check for unsigned UTF-16BE
-    return null;
+    const confidence = utf16Confidence(input, 0);
+    return confidence > 0 ? match(det, this, confidence) : null;
   }
 }
 
@@ -47,8 +70,8 @@ export class UTF_16LE implements Recogniser {
       return match(det, this, 1);
     }
 
-    // TODO: Do some statistics to check for unsigned UTF-16LE
-    return null;
+    const confidence = utf16Confidence(input, 1);
+    return confidence > 0 ? match(det, this, confidence) : null;
   }
 }
 

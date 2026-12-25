@@ -1,5 +1,17 @@
 [
   {
+    "encoding": "ASCII",
+    "iconv": "ASCII",
+    "language": "en",
+    "split": "validation",
+    "document": "ascii",
+    "path": "ASCII/en/validation/ascii.bin",
+    "bytes": 95,
+    "highBytes": 0,
+    "uniqueHighBytes": 0,
+    "sha256": "cb2a9233adc1225c5c495c46e62cf6308223c5e241ef33ad109f03141b57966a"
+  },
+  {
     "encoding": "Big5",
     "iconv": "BIG5",
     "language": "zh",
@@ -58,6 +70,18 @@
     "highBytes": 83,
     "uniqueHighBytes": 42,
     "sha256": "0673960c008a34a445c94870c643cf40e55beaec03c290bab0dcbaa86c52b128"
+  },
+  {
+    "encoding": "Big5",
+    "iconv": "BIG5",
+    "language": "zh",
+    "split": "validation",
+    "document": "big5",
+    "path": "Big5/zh/validation/big5.bin",
+    "bytes": 614,
+    "highBytes": 482,
+    "uniqueHighBytes": 74,
+    "sha256": "42be488e0536869cc8a00a703272f512065f632c0b14523a05b60c782bfd54ae"
   },
   {
     "encoding": "Big5",
@@ -496,6 +520,18 @@
     "iconv": "EUC-JP",
     "language": "ja",
     "split": "validation",
+    "document": "euc-jp",
+    "path": "EUC-JP/ja/validation/euc-jp.bin",
+    "bytes": 3919,
+    "highBytes": 3802,
+    "uniqueHighBytes": 91,
+    "sha256": "1b92241ff0b70a1f92328710954623abdf3eb7c95377fdc79aaa7b5d2b9de2fd"
+  },
+  {
+    "encoding": "EUC-JP",
+    "iconv": "EUC-JP",
+    "language": "ja",
+    "split": "validation",
     "document": "river-trip",
     "path": "EUC-JP/ja/validation/river-trip.bin",
     "bytes": 119,
@@ -568,6 +604,18 @@
     "iconv": "EUC-KR",
     "language": "ko",
     "split": "validation",
+    "document": "euc-kr",
+    "path": "EUC-KR/ko/validation/euc-kr.bin",
+    "bytes": 2480,
+    "highBytes": 1972,
+    "uniqueHighBytes": 86,
+    "sha256": "652f9cc11fb159d2140ae74d6e56592c876b8e8173f58012ad3923e93e7b973f"
+  },
+  {
+    "encoding": "EUC-KR",
+    "iconv": "EUC-KR",
+    "language": "ko",
+    "split": "validation",
     "document": "river-trip",
     "path": "EUC-KR/ko/validation/river-trip.bin",
     "bytes": 154,
@@ -634,6 +682,18 @@
     "highBytes": 100,
     "uniqueHighBytes": 61,
     "sha256": "3209cbd7a69500b9825d7226b0065c9a7ae6206b113608c94b7108a89dca4a11"
+  },
+  {
+    "encoding": "GB18030",
+    "iconv": "GB18030",
+    "language": "zh",
+    "split": "validation",
+    "document": "gb18030",
+    "path": "GB18030/zh/validation/gb18030.bin",
+    "bytes": 1665,
+    "highBytes": 1398,
+    "uniqueHighBytes": 92,
+    "sha256": "21e69caa6a5a14070f4866788c9b583867d52fa9d61659c0baa5908dbefac815"
   },
   {
     "encoding": "GB18030",
@@ -864,6 +924,42 @@
     "sha256": "7f39f7fb36cbabea98997b9c390d71e0742ef2fad5c7deca432ee6444e164c49"
   },
   {
+    "encoding": "ISO-2022-CN",
+    "iconv": "ISO-2022-CN",
+    "language": "zh",
+    "split": "validation",
+    "document": "iso2022cn",
+    "path": "ISO-2022-CN/zh/validation/iso2022cn.bin",
+    "bytes": 1749,
+    "highBytes": 0,
+    "uniqueHighBytes": 0,
+    "sha256": "a0f48879d69ccc1fe35b57ad9eeb57fa725449390d57c20a6ea658a6cd08a410"
+  },
+  {
+    "encoding": "ISO-2022-JP",
+    "iconv": "ISO-2022-JP",
+    "language": "ja",
+    "split": "validation",
+    "document": "iso2022jp",
+    "path": "ISO-2022-JP/ja/validation/iso2022jp.bin",
+    "bytes": 2924,
+    "highBytes": 0,
+    "uniqueHighBytes": 0,
+    "sha256": "83cd2e00e2fbbf2e62a9361e4d932d201b605d95862ddf721e83f13c44704306"
+  },
+  {
+    "encoding": "ISO-2022-KR",
+    "iconv": "ISO-2022-KR",
+    "language": "ko",
+    "split": "validation",
+    "document": "iso2022kr",
+    "path": "ISO-2022-KR/ko/validation/iso2022kr.bin",
+    "bytes": 3172,
+    "highBytes": 0,
+    "uniqueHighBytes": 0,
+    "sha256": "9f1c332d47ba6bdc4995c052551955beaab1a16a42fb9a3be8732624b5ae92e7"
+  },
+  {
     "encoding": "ISO-8859-1",
     "iconv": "ISO-8859-1",
     "language": "da",
@@ -1066,6 +1162,18 @@
     "highBytes": 1,
     "uniqueHighBytes": 1,
     "sha256": "157d773566f7cd87f7bafb87780ba98dcc090adbdaaea2c03483e7a3b6a93a70"
+  },
+  {
+    "encoding": "ISO-8859-1",
+    "iconv": "ISO-8859-1",
+    "language": "en",
+    "split": "validation",
+    "document": "iso88591-en",
+    "path": "ISO-8859-1/en/validation/iso88591-en.bin",
+    "bytes": 2955,
+    "highBytes": 0,
+    "uniqueHighBytes": 0,
+    "sha256": "83511fea651c2af6480dc5d4ec4249a4e1cfae8b51c0cd739378beafe1ef3533"
   },
   {
     "encoding": "ISO-8859-1",
@@ -2152,6 +2260,18 @@
     "iconv": "ISO-8859-2",
     "language": "cs",
     "split": "validation",
+    "document": "iso88592-cs",
+    "path": "ISO-8859-2/cs/validation/iso88592-cs.bin",
+    "bytes": 1600,
+    "highBytes": 195,
+    "uniqueHighBytes": 15,
+    "sha256": "f1a8291a99b25f0761701a9fb1533fcb628d383fe1b3167db00e09c7834c46d9"
+  },
+  {
+    "encoding": "ISO-8859-2",
+    "iconv": "ISO-8859-2",
+    "language": "cs",
+    "split": "validation",
     "document": "river-trip",
     "path": "ISO-8859-2/cs/validation/river-trip.bin",
     "bytes": 80,
@@ -2584,6 +2704,18 @@
     "iconv": "ISO-8859-5",
     "language": "ru",
     "split": "validation",
+    "document": "iso88595-ru",
+    "path": "ISO-8859-5/ru/validation/iso88595-ru.bin",
+    "bytes": 1024,
+    "highBytes": 849,
+    "uniqueHighBytes": 40,
+    "sha256": "f11a3af5c7a48b8efa54a6d9a3deed1024026d3217ae54e5dd4bd36376ac90ec"
+  },
+  {
+    "encoding": "ISO-8859-5",
+    "iconv": "ISO-8859-5",
+    "language": "ru",
+    "split": "validation",
     "document": "river-trip",
     "path": "ISO-8859-5/ru/validation/river-trip.bin",
     "bytes": 204,
@@ -2650,6 +2782,18 @@
     "highBytes": 75,
     "uniqueHighBytes": 21,
     "sha256": "dccb5be7cce959474487e4c395c238144116f43076dc650e4e3be5a56a38dc02"
+  },
+  {
+    "encoding": "ISO-8859-6",
+    "iconv": "ISO-8859-6",
+    "language": "ar",
+    "split": "validation",
+    "document": "iso88596-ar",
+    "path": "ISO-8859-6/ar/validation/iso88596-ar.bin",
+    "bytes": 2241,
+    "highBytes": 1818,
+    "uniqueHighBytes": 39,
+    "sha256": "5791e08dd2d378bf63d7ffdf8f6f98a3c6dadab28a6d022d9c4a3464e2790568"
   },
   {
     "encoding": "ISO-8859-6",
@@ -2728,6 +2872,18 @@
     "iconv": "ISO-8859-7",
     "language": "el",
     "split": "validation",
+    "document": "iso88597-el",
+    "path": "ISO-8859-7/el/validation/iso88597-el.bin",
+    "bytes": 1033,
+    "highBytes": 862,
+    "uniqueHighBytes": 41,
+    "sha256": "3c1d3f53c5d4ef5008ae81c42590a8bafb9db9e8372fd32e0328e387a0a6b0a0"
+  },
+  {
+    "encoding": "ISO-8859-7",
+    "iconv": "ISO-8859-7",
+    "language": "el",
+    "split": "validation",
     "document": "river-trip",
     "path": "ISO-8859-7/el/validation/river-trip.bin",
     "bytes": 92,
@@ -2794,6 +2950,18 @@
     "highBytes": 64,
     "uniqueHighBytes": 21,
     "sha256": "763e4f5501fa3308c2862f48f5173d29d5fd1ccf730664a9bc4c40a714dfcbc6"
+  },
+  {
+    "encoding": "ISO-8859-8",
+    "iconv": "ISO-8859-8",
+    "language": "he",
+    "split": "validation",
+    "document": "iso88598-he",
+    "path": "ISO-8859-8/he/validation/iso88598-he.bin",
+    "bytes": 2353,
+    "highBytes": 1754,
+    "uniqueHighBytes": 29,
+    "sha256": "16201fb2102ac30a99b233b5bf4492de0cfc5ccd491bf54e03463a166725cf64"
   },
   {
     "encoding": "ISO-8859-8",
@@ -2872,6 +3040,18 @@
     "iconv": "ISO-8859-9",
     "language": "tr",
     "split": "validation",
+    "document": "iso88599-tr",
+    "path": "ISO-8859-9/tr/validation/iso88599-tr.bin",
+    "bytes": 2424,
+    "highBytes": 219,
+    "uniqueHighBytes": 8,
+    "sha256": "36afc1fbadf619d08957e67711d1b349ad4d0c1c94cd9830710452ad6260915e"
+  },
+  {
+    "encoding": "ISO-8859-9",
+    "iconv": "ISO-8859-9",
+    "language": "tr",
+    "split": "validation",
     "document": "river-trip",
     "path": "ISO-8859-9/tr/validation/river-trip.bin",
     "bytes": 98,
@@ -2938,6 +3118,18 @@
     "highBytes": 168,
     "uniqueHighBytes": 32,
     "sha256": "23a3947cc61c1418df7b89c74fe7eb940ef773ab0d04723cdd3c6857cc09a448"
+  },
+  {
+    "encoding": "KOI8-R",
+    "iconv": "KOI8-R",
+    "language": "ru",
+    "split": "validation",
+    "document": "koi8r",
+    "path": "KOI8-R/ru/validation/koi8r.bin",
+    "bytes": 1024,
+    "highBytes": 849,
+    "uniqueHighBytes": 40,
+    "sha256": "66a605851fd5ed073b160b9659fff35763b3bf28b54b8c44e97d216c2eb89909"
   },
   {
     "encoding": "KOI8-R",
@@ -3312,6 +3504,78 @@
     "sha256": "9d7d47ab703aab26e1ecb264cb5cb838224a32f7992bb54af5fe10d27f954809"
   },
   {
+    "encoding": "Shift_JIS",
+    "iconv": "SHIFT_JIS",
+    "language": "ja",
+    "split": "validation",
+    "document": "shiftjis",
+    "path": "Shift_JIS/ja/validation/shiftjis.bin",
+    "bytes": 2816,
+    "highBytes": 2196,
+    "uniqueHighBytes": 97,
+    "sha256": "25d2f92edea94fb9f4573820d3af2c803811c46b9c5c2fbbe1044d55ba9175b3"
+  },
+  {
+    "encoding": "UTF-16BE",
+    "iconv": "UTF-16BE",
+    "language": "en",
+    "split": "validation",
+    "document": "utf16be",
+    "path": "UTF-16BE/en/validation/utf16be.bin",
+    "bytes": 1334,
+    "highBytes": 151,
+    "uniqueHighBytes": 57,
+    "sha256": "a14f57e24aa8616fb6a64b16db08ff262680cff43584087fb9d96979839fcd30"
+  },
+  {
+    "encoding": "UTF-16LE",
+    "iconv": "UTF-16LE",
+    "language": "en",
+    "split": "validation",
+    "document": "utf16le",
+    "path": "UTF-16LE/en/validation/utf16le.bin",
+    "bytes": 1334,
+    "highBytes": 151,
+    "uniqueHighBytes": 57,
+    "sha256": "816be5403655b0a5a31bb30399f3781c8afbdf68a7f25a3d6b39d726f746a82b"
+  },
+  {
+    "encoding": "UTF-32BE",
+    "iconv": "UTF-32BE",
+    "language": "en",
+    "split": "validation",
+    "document": "utf32be",
+    "path": "UTF-32BE/en/validation/utf32be.bin",
+    "bytes": 2664,
+    "highBytes": 149,
+    "uniqueHighBytes": 56,
+    "sha256": "d29ceac909845a9eede9f24fdbe5f8e393c8c2d5a5232aabd4e22e084405a382"
+  },
+  {
+    "encoding": "UTF-32LE",
+    "iconv": "UTF-32LE",
+    "language": "en",
+    "split": "validation",
+    "document": "utf32le",
+    "path": "UTF-32LE/en/validation/utf32le.bin",
+    "bytes": 2664,
+    "highBytes": 149,
+    "uniqueHighBytes": 56,
+    "sha256": "40cfd5c046b0d22c6f11c9b1f02a4cc89bf14a867211a11f17f248006b08d92b"
+  },
+  {
+    "encoding": "UTF-8",
+    "iconv": "UTF-8",
+    "language": "en",
+    "split": "validation",
+    "document": "utf8",
+    "path": "UTF-8/en/validation/utf8.bin",
+    "bytes": 1125,
+    "highBytes": 798,
+    "uniqueHighBytes": 83,
+    "sha256": "fe505618a37cb7b6da30a1b8bae963c40dd101b116d1f4a3cb8eb9d9a86503cc"
+  },
+  {
     "encoding": "windows-1250",
     "iconv": "WINDOWS-1250",
     "language": "cs",
@@ -3382,6 +3646,18 @@
     "highBytes": 11,
     "uniqueHighBytes": 7,
     "sha256": "7934c52e77661f3ba94150b262a68510c2da7c9a6d493fe1d72c2ea7658a97b5"
+  },
+  {
+    "encoding": "windows-1250",
+    "iconv": "WINDOWS-1250",
+    "language": "cs",
+    "split": "validation",
+    "document": "windows-1250",
+    "path": "windows-1250/cs/validation/windows-1250.bin",
+    "bytes": 1617,
+    "highBytes": 201,
+    "uniqueHighBytes": 21,
+    "sha256": "8992896bfd6f245cd2e16ca0d4289adf79b6184d9c3b0cab0982129c31a9f7db"
   },
   {
     "encoding": "windows-1250",
@@ -3672,6 +3948,18 @@
     "sha256": "78219367c687aac640cc10f65cb672bcc274a0418acb42669d050d81c849c329"
   },
   {
+    "encoding": "windows-1251",
+    "iconv": "WINDOWS-1251",
+    "language": "ru",
+    "split": "validation",
+    "document": "windows-1251",
+    "path": "windows-1251/ru/validation/windows-1251.bin",
+    "bytes": 1024,
+    "highBytes": 849,
+    "uniqueHighBytes": 40,
+    "sha256": "b500694bcdbaae6a6da121801ac2b8b92f32326e956436031deb3abfb5a7e20e"
+  },
+  {
     "encoding": "windows-1252",
     "iconv": "WINDOWS-1252",
     "language": "da",
@@ -3886,6 +4174,18 @@
     "highBytes": 1,
     "uniqueHighBytes": 1,
     "sha256": "c4e405fd6466194b2ddc91f07f8bcb624c904531d6d96f37e35d04847c6abbb9"
+  },
+  {
+    "encoding": "windows-1252",
+    "iconv": "WINDOWS-1252",
+    "language": "en",
+    "split": "validation",
+    "document": "windows-1252",
+    "path": "windows-1252/en/validation/windows-1252.bin",
+    "bytes": 2976,
+    "highBytes": 8,
+    "uniqueHighBytes": 8,
+    "sha256": "ec96c434f49bd21cbd69c3861a2b4c57fb76fdc79e9eeb5d72891a39deb42c0e"
   },
   {
     "encoding": "windows-1252",
@@ -4464,6 +4764,18 @@
     "sha256": "4dc6ccfd555071ba0df444d4f2fd5b0eb96cf44e389dc872279e8ac1096b359e"
   },
   {
+    "encoding": "windows-1253",
+    "iconv": "WINDOWS-1253",
+    "language": "el",
+    "split": "validation",
+    "document": "windows-1253",
+    "path": "windows-1253/el/validation/windows-1253.bin",
+    "bytes": 1052,
+    "highBytes": 869,
+    "uniqueHighBytes": 48,
+    "sha256": "706538dfe56c605855930d5e9afe09bdd9c7dc64c1f5bf6d720f1bcc369f9013"
+  },
+  {
     "encoding": "windows-1254",
     "iconv": "WINDOWS-1254",
     "language": "tr",
@@ -4534,6 +4846,18 @@
     "highBytes": 10,
     "uniqueHighBytes": 4,
     "sha256": "b94d965d212deb815bd73eabf712bb673f632c88c0a0c9f772202109e4d85e8d"
+  },
+  {
+    "encoding": "windows-1254",
+    "iconv": "WINDOWS-1254",
+    "language": "tr",
+    "split": "validation",
+    "document": "windows-1254",
+    "path": "windows-1254/tr/validation/windows-1254.bin",
+    "bytes": 2445,
+    "highBytes": 227,
+    "uniqueHighBytes": 16,
+    "sha256": "9dd8a74675228f13f86260c23ab9289762b6720616ded4f1cfd02eea8c87e710"
   },
   {
     "encoding": "windows-1255",
@@ -4608,6 +4932,18 @@
     "sha256": "5319026034eb165464faad8f2de9c2e6c97f01c92e71d2fc3441310417d70b28"
   },
   {
+    "encoding": "windows-1255",
+    "iconv": "WINDOWS-1255",
+    "language": "he",
+    "split": "validation",
+    "document": "windows-1255",
+    "path": "windows-1255/he/validation/windows-1255.bin",
+    "bytes": 2405,
+    "highBytes": 1762,
+    "uniqueHighBytes": 37,
+    "sha256": "c98e32e8fcb9e9c171656d25a89ba7051153e9020500b33ccf74cec081cc9c00"
+  },
+  {
     "encoding": "windows-1256",
     "iconv": "WINDOWS-1256",
     "language": "ar",
@@ -4678,6 +5014,18 @@
     "highBytes": 73,
     "uniqueHighBytes": 24,
     "sha256": "dd2d2c110d7753296192722e41de23e67c3350eea9217a1f5935829742bd2c69"
+  },
+  {
+    "encoding": "windows-1256",
+    "iconv": "WINDOWS-1256",
+    "language": "ar",
+    "split": "validation",
+    "document": "windows-1256",
+    "path": "windows-1256/ar/validation/windows-1256.bin",
+    "bytes": 2241,
+    "highBytes": 1818,
+    "uniqueHighBytes": 39,
+    "sha256": "0898bf3f9c7d650dd41ab05823820296e8feeaccf27d9a5eac1da14b6e02c574"
   },
   {
     "encoding": "windows-1257",
@@ -4754,6 +5102,18 @@
   {
     "encoding": "windows-1257",
     "iconv": "WINDOWS-1257",
+    "language": "et",
+    "split": "validation",
+    "document": "windows-1257-et",
+    "path": "windows-1257/et/validation/windows-1257-et.bin",
+    "bytes": 225,
+    "highBytes": 7,
+    "uniqueHighBytes": 3,
+    "sha256": "34d0d40c80e2789f883c600a1afa64a8e8c928d7ba4911d0fdfa693154550711"
+  },
+  {
+    "encoding": "windows-1257",
+    "iconv": "WINDOWS-1257",
     "language": "lt",
     "split": "test",
     "document": "community-garden",
@@ -4822,6 +5182,18 @@
     "highBytes": 16,
     "uniqueHighBytes": 5,
     "sha256": "71dc9bb4eeeb296c5ac3cc2eb200227e3100abff60cc14087a0a05a33ff0b4dd"
+  },
+  {
+    "encoding": "windows-1257",
+    "iconv": "WINDOWS-1257",
+    "language": "lt",
+    "split": "validation",
+    "document": "windows-1257-lt",
+    "path": "windows-1257/lt/validation/windows-1257-lt.bin",
+    "bytes": 238,
+    "highBytes": 9,
+    "uniqueHighBytes": 5,
+    "sha256": "69609fe590767bc6f0b8ec8e2870cf58b80d506481937b9dc11cd2fe60b61df8"
   },
   {
     "encoding": "windows-1257",
@@ -4896,6 +5268,18 @@
     "sha256": "58b262baaa8f97950fb68db83d3a55a43ad3f140bc74010a9bb2a57fb1b86cc4"
   },
   {
+    "encoding": "windows-1257",
+    "iconv": "WINDOWS-1257",
+    "language": "lv",
+    "split": "validation",
+    "document": "windows-1257-lv",
+    "path": "windows-1257/lv/validation/windows-1257-lv.bin",
+    "bytes": 233,
+    "highBytes": 22,
+    "uniqueHighBytes": 9,
+    "sha256": "6af5ca417fd5e536736f47b8fce54fa175759cb52ae2eda364678c75a348b0be"
+  },
+  {
     "encoding": "windows-1258",
     "iconv": "WINDOWS-1258",
     "language": "vi",
@@ -4968,6 +5352,18 @@
     "sha256": "5379d3a9a9d3a72910233391382978a455ef5c80afb3cd31931bfe08a112fcd8"
   },
   {
+    "encoding": "windows-1258",
+    "iconv": "WINDOWS-1258",
+    "language": "vi",
+    "split": "validation",
+    "document": "windows-1258",
+    "path": "windows-1258/vi/validation/windows-1258.bin",
+    "bytes": 260,
+    "highBytes": 73,
+    "uniqueHighBytes": 17,
+    "sha256": "bc99b00a81a61fd8b9aeb0cf09e67b09546a23fe2d20451e556a67a1fff2e943"
+  },
+  {
     "encoding": "windows-874",
     "iconv": "WINDOWS-874",
     "language": "th",
@@ -5038,6 +5434,18 @@
     "highBytes": 69,
     "uniqueHighBytes": 27,
     "sha256": "257c08098491bde6fa4830723d074c608082f28073699548f1242c9e0565366e"
+  },
+  {
+    "encoding": "windows-874",
+    "iconv": "WINDOWS-874",
+    "language": "th",
+    "split": "validation",
+    "document": "windows-874",
+    "path": "windows-874/th/validation/windows-874.bin",
+    "bytes": 86,
+    "highBytes": 84,
+    "uniqueHighBytes": 37,
+    "sha256": "b1dc8c286e0246a5c3890476da90fca474da11c5b18f353d74de3f9143122cda"
   },
   {
     "encoding": "x-mac-cyrillic",

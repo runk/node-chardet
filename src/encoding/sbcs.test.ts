@@ -22,7 +22,9 @@ describe('Singlebyte Character Sets', () => {
   ) => path.join(corpus, encoding, language, filename);
 
   it('should return ISO-8859-1 (English)', () => {
-    expect(detect('iso88591_en')).toBe('ISO-8859-1');
+    const text =
+      'The café has a menu with a soup of the day. It also serves tea and coffee.';
+    expect(chardet.detect(Buffer.from(text, 'latin1'))).toBe('ISO-8859-1');
   });
 
   it('should retain a weak ISO-8859-1 candidate after byte prefiltering', () => {

@@ -38,9 +38,13 @@ function iconv(input, from, to, discardInvalid = false) {
     input,
     maxBuffer: 16 * 1024 * 1024,
   });
+  if (result.error) throw result.error;
   const warning = result.stderr.toString().trim();
   const ignoredInvalidCharacters =
-    discardInvalid && warning.includes('invalid characters');
+    // GNU iconv can exit 1 silently with -c. byteMapFor checks every delimiter.
+    discardInvalid &&
+    result.status === 1 &&
+    (warning === '' || warning.includes('invalid characters'));
   if (result.status !== 0 && !ignoredInvalidCharacters) {
     throw new Error(`iconv ${from} -> ${to} failed: ${warning}`);
   }
@@ -164,7 +168,7 @@ function byteEquivalent(buffer, leftEncoding, rightEncoding) {
 function compileSingleByteModels() {
   const models = [];
   for (const encoding of manifest.encodings) {
-    if (encoding.family === 'multibyte') continue;
+    if (encoding.model === false || encoding.family === 'multibyte') continue;
 
     const byteMap = byteMapFor(encoding.iconv);
     const languages = encoding.languages.map((language) => {
