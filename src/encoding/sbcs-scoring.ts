@@ -225,29 +225,38 @@ function candidate(
   };
 }
 
-function applyFamilyPreferences(
-  candidates: RankedSBCSCandidate[],
+function family(name: EncodingName) {
+  return equivalentEncodingFamilies.find((value) =>
+    value.includes(name as never),
+  );
+}
+
+function familyPreference(
+  left: SBCSCandidate,
+  right: SBCSCandidate,
   c1Bytes: boolean,
 ) {
-  for (const family of equivalentEncodingFamilies) {
-    const preferred =
-      family[0] === 'ISO-8859-13' || c1Bytes
-        ? [...family].reverse()
-        : [...family];
-    const familyCandidates = candidates
-      .filter(({ encoding }) => family.includes(encoding as never))
-      .sort(
-        (left, right) =>
-          preferred.indexOf(left.encoding as never) -
-          preferred.indexOf(right.encoding as never),
-      );
-    let familyIndex = 0;
-    for (let index = 0; index < candidates.length; index += 1) {
-      if (family.includes(candidates[index].encoding as never)) {
-        candidates[index] = familyCandidates[familyIndex];
-        familyIndex += 1;
-      }
+  const leftFamily = family(left.encoding);
+  if (!leftFamily || leftFamily !== family(right.encoding)) return 0;
+  const preferred =
+    leftFamily[0] === 'ISO-8859-13' || c1Bytes
+      ? [...leftFamily].reverse()
+      : [...leftFamily];
+  return (
+    preferred.indexOf(left.encoding as never) -
+    preferred.indexOf(right.encoding as never)
+  );
+}
+
+function insertionSort<T>(values: T[], compare: (left: T, right: T) => number) {
+  for (let index = 1; index < values.length; index += 1) {
+    const value = values[index];
+    let destination = index;
+    while (destination > 0 && compare(value, values[destination - 1]) < 0) {
+      values[destination] = values[destination - 1];
+      destination -= 1;
     }
+    values[destination] = value;
   }
 }
 
@@ -290,13 +299,14 @@ export function scoreSBCS(
     statisticallyCompetitive(strongest, value),
   );
   const competitiveNames = new Set(competitive.map((value) => value.encoding));
-  competitive.sort(
+  insertionSort(
+    competitive,
     (left, right) =>
+      familyPreference(left, right, c1Bytes) ||
       right.byteLogLikelihood - left.byteLogLikelihood ||
       right.confidence - left.confidence ||
       left.modelIndex - right.modelIndex,
   );
-  applyFamilyPreferences(competitive, c1Bytes);
   const remaining = candidates.filter(
     (value) => !competitiveNames.has(value.encoding),
   );

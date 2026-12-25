@@ -105,9 +105,9 @@ describe('shared SBCS scoring', () => {
     ).toBe(1);
     expect(tied.map(({ encoding }) => encoding)).toEqual([
       'ISO-8859-1',
-      'ISO-8859-15',
-      'macintosh',
       'windows-1252',
+      'macintosh',
+      'ISO-8859-15',
     ]);
   });
 });
