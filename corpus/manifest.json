@@ -53,175 +53,6 @@
       ]
     },
     {
-      "name": "ISO-8859-1",
-      "iconv": "ISO-8859-1",
-      "model": false,
-      "fixtures": [
-        {
-          "language": "en",
-          "split": "validation",
-          "document": "iso88591-en",
-          "path": "src/test/data/encodings/iso88591_en"
-        }
-      ]
-    },
-    {
-      "name": "ISO-8859-2",
-      "iconv": "ISO-8859-2",
-      "model": false,
-      "fixtures": [
-        {
-          "language": "cs",
-          "split": "validation",
-          "document": "iso88592-cs",
-          "path": "src/test/data/encodings/iso88592_cs"
-        }
-      ]
-    },
-    {
-      "name": "ISO-8859-5",
-      "iconv": "ISO-8859-5",
-      "model": false,
-      "fixtures": [
-        {
-          "language": "ru",
-          "split": "validation",
-          "document": "iso88595-ru",
-          "path": "src/test/data/encodings/iso88595_ru"
-        }
-      ]
-    },
-    {
-      "name": "ISO-8859-6",
-      "iconv": "ISO-8859-6",
-      "model": false,
-      "fixtures": [
-        {
-          "language": "ar",
-          "split": "validation",
-          "document": "iso88596-ar",
-          "path": "src/test/data/encodings/iso88596_ar"
-        }
-      ]
-    },
-    {
-      "name": "ISO-8859-7",
-      "iconv": "ISO-8859-7",
-      "model": false,
-      "fixtures": [
-        {
-          "language": "el",
-          "split": "validation",
-          "document": "iso88597-el",
-          "path": "src/test/data/encodings/iso88597_el"
-        }
-      ]
-    },
-    {
-      "name": "ISO-8859-8",
-      "iconv": "ISO-8859-8",
-      "model": false,
-      "fixtures": [
-        {
-          "language": "he",
-          "split": "validation",
-          "document": "iso88598-he",
-          "path": "src/test/data/encodings/iso88598_he"
-        }
-      ]
-    },
-    {
-      "name": "ISO-8859-9",
-      "iconv": "ISO-8859-9",
-      "model": false,
-      "fixtures": [
-        {
-          "language": "tr",
-          "split": "validation",
-          "document": "iso88599-tr",
-          "path": "src/test/data/encodings/iso88599_tr"
-        }
-      ]
-    },
-    {
-      "name": "Big5",
-      "iconv": "BIG5",
-      "model": false,
-      "fixtures": [
-        {
-          "language": "zh",
-          "split": "validation",
-          "document": "big5",
-          "path": "src/test/data/encodings/big5"
-        }
-      ]
-    },
-    {
-      "name": "EUC-JP",
-      "iconv": "EUC-JP",
-      "model": false,
-      "fixtures": [
-        {
-          "language": "ja",
-          "split": "validation",
-          "document": "euc-jp",
-          "path": "src/test/data/encodings/euc_jp"
-        }
-      ]
-    },
-    {
-      "name": "EUC-KR",
-      "iconv": "EUC-KR",
-      "model": false,
-      "fixtures": [
-        {
-          "language": "ko",
-          "split": "validation",
-          "document": "euc-kr",
-          "path": "src/test/data/encodings/euc_kr"
-        }
-      ]
-    },
-    {
-      "name": "GB18030",
-      "iconv": "GB18030",
-      "model": false,
-      "fixtures": [
-        {
-          "language": "zh",
-          "split": "validation",
-          "document": "gb18030",
-          "path": "src/test/data/encodings/gb18030"
-        }
-      ]
-    },
-    {
-      "name": "KOI8-R",
-      "iconv": "KOI8-R",
-      "model": false,
-      "fixtures": [
-        {
-          "language": "ru",
-          "split": "validation",
-          "document": "koi8r",
-          "path": "src/test/data/encodings/koi8r"
-        }
-      ]
-    },
-    {
-      "name": "Shift_JIS",
-      "iconv": "SHIFT_JIS",
-      "model": false,
-      "fixtures": [
-        {
-          "language": "ja",
-          "split": "validation",
-          "document": "shiftjis",
-          "path": "src/test/data/encodings/shiftjis"
-        }
-      ]
-    },
-    {
       "name": "UTF-8",
       "iconv": "UTF-8",
       "model": false,
@@ -287,22 +118,102 @@
       ]
     },
     {
-      "name": "windows-874",
-      "iconv": "WINDOWS-874",
-      "model": false,
+      "name": "ISO-8859-1",
+      "iconv": "ISO-8859-1",
+      "languages": ["da", "de", "en", "es", "fr", "it", "nl", "no", "pt", "sv"],
       "fixtures": [
         {
-          "language": "th",
+          "language": "en",
           "split": "validation",
-          "document": "windows-874",
-          "path": "src/test/data/encodings/windows_874"
+          "document": "iso88591-en",
+          "path": "src/test/data/encodings/iso88591_en"
+        }
+      ]
+    },
+    {
+      "name": "ISO-8859-2",
+      "iconv": "ISO-8859-2",
+      "languages": ["cs", "hu", "pl", "ro"],
+      "sourceReplacements": { "Ș": "Ş", "ș": "ş", "Ț": "Ţ", "ț": "ţ" },
+      "fixtures": [
+        {
+          "language": "cs",
+          "split": "validation",
+          "document": "iso88592-cs",
+          "path": "src/test/data/encodings/iso88592_cs"
+        }
+      ]
+    },
+    {
+      "name": "ISO-8859-5",
+      "iconv": "ISO-8859-5",
+      "languages": ["ru"],
+      "fixtures": [
+        {
+          "language": "ru",
+          "split": "validation",
+          "document": "iso88595-ru",
+          "path": "src/test/data/encodings/iso88595_ru"
+        }
+      ]
+    },
+    {
+      "name": "ISO-8859-6",
+      "iconv": "ISO-8859-6",
+      "languages": ["ar"],
+      "fixtures": [
+        {
+          "language": "ar",
+          "split": "validation",
+          "document": "iso88596-ar",
+          "path": "src/test/data/encodings/iso88596_ar"
+        }
+      ]
+    },
+    {
+      "name": "ISO-8859-7",
+      "iconv": "ISO-8859-7",
+      "languages": ["el"],
+      "fixtures": [
+        {
+          "language": "el",
+          "split": "validation",
+          "document": "iso88597-el",
+          "path": "src/test/data/encodings/iso88597_el"
+        }
+      ]
+    },
+    {
+      "name": "ISO-8859-8",
+      "iconv": "ISO-8859-8",
+      "languages": ["he"],
+      "fixtures": [
+        {
+          "language": "he",
+          "split": "validation",
+          "document": "iso88598-he",
+          "path": "src/test/data/encodings/iso88598_he"
+        }
+      ]
+    },
+    {
+      "name": "ISO-8859-9",
+      "iconv": "ISO-8859-9",
+      "languages": ["tr"],
+      "fixtures": [
+        {
+          "language": "tr",
+          "split": "validation",
+          "document": "iso88599-tr",
+          "path": "src/test/data/encodings/iso88599_tr"
         }
       ]
     },
     {
       "name": "windows-1250",
       "iconv": "WINDOWS-1250",
-      "model": false,
+      "languages": ["cs", "hu", "pl", "ro"],
+      "sourceReplacements": { "Ș": "Ş", "ș": "ş", "Ț": "Ţ", "ț": "ţ" },
       "fixtures": [
         {
           "language": "cs",
@@ -315,7 +226,7 @@
     {
       "name": "windows-1251",
       "iconv": "WINDOWS-1251",
-      "model": false,
+      "languages": ["ru"],
       "fixtures": [
         {
           "language": "ru",
@@ -328,7 +239,7 @@
     {
       "name": "windows-1252",
       "iconv": "WINDOWS-1252",
-      "model": false,
+      "languages": ["da", "de", "en", "es", "fr", "it", "nl", "no", "pt", "sv"],
       "fixtures": [
         {
           "language": "en",
@@ -341,7 +252,7 @@
     {
       "name": "windows-1253",
       "iconv": "WINDOWS-1253",
-      "model": false,
+      "languages": ["el"],
       "fixtures": [
         {
           "language": "el",
@@ -354,7 +265,7 @@
     {
       "name": "windows-1254",
       "iconv": "WINDOWS-1254",
-      "model": false,
+      "languages": ["tr"],
       "fixtures": [
         {
           "language": "tr",
@@ -367,7 +278,7 @@
     {
       "name": "windows-1255",
       "iconv": "WINDOWS-1255",
-      "model": false,
+      "languages": ["he"],
       "fixtures": [
         {
           "language": "he",
@@ -380,7 +291,7 @@
     {
       "name": "windows-1256",
       "iconv": "WINDOWS-1256",
-      "model": false,
+      "languages": ["ar"],
       "fixtures": [
         {
           "language": "ar",
@@ -393,7 +304,7 @@
     {
       "name": "windows-1257",
       "iconv": "WINDOWS-1257",
-      "model": false,
+      "languages": ["et", "lv", "lt"],
       "fixtures": [
         {
           "language": "et",
@@ -418,13 +329,39 @@
     {
       "name": "windows-1258",
       "iconv": "WINDOWS-1258",
-      "model": false,
+      "languages": ["vi"],
       "fixtures": [
         {
           "language": "vi",
           "split": "validation",
           "document": "windows-1258",
           "path": "src/test/data/encodings/windows_1258"
+        }
+      ]
+    },
+    {
+      "name": "windows-874",
+      "iconv": "WINDOWS-874",
+      "languages": ["th"],
+      "fixtures": [
+        {
+          "language": "th",
+          "split": "validation",
+          "document": "windows-874",
+          "path": "src/test/data/encodings/windows_874"
+        }
+      ]
+    },
+    {
+      "name": "KOI8-R",
+      "iconv": "KOI8-R",
+      "languages": ["ru"],
+      "fixtures": [
+        {
+          "language": "ru",
+          "split": "validation",
+          "document": "koi8r",
+          "path": "src/test/data/encodings/koi8r"
         }
       ]
     },
@@ -441,7 +378,84 @@
       "iconv": "MAC-CYRILLIC",
       "languages": ["ru", "uk"]
     },
-    { "name": "CP949", "iconv": "CP949", "languages": ["ko"] },
+    {
+      "name": "Shift_JIS",
+      "iconv": "SHIFT_JIS",
+      "languages": ["ja"],
+      "family": "multibyte",
+      "fixtures": [
+        {
+          "language": "ja",
+          "split": "validation",
+          "document": "shiftjis",
+          "path": "src/test/data/encodings/shiftjis"
+        }
+      ]
+    },
+    {
+      "name": "EUC-JP",
+      "iconv": "EUC-JP",
+      "languages": ["ja"],
+      "family": "multibyte",
+      "fixtures": [
+        {
+          "language": "ja",
+          "split": "validation",
+          "document": "euc-jp",
+          "path": "src/test/data/encodings/euc_jp"
+        }
+      ]
+    },
+    {
+      "name": "Big5",
+      "iconv": "BIG5",
+      "languages": ["zh"],
+      "family": "multibyte",
+      "fixtures": [
+        {
+          "language": "zh",
+          "split": "validation",
+          "document": "big5",
+          "path": "src/test/data/encodings/big5"
+        }
+      ]
+    },
+    {
+      "name": "GB18030",
+      "iconv": "GB18030",
+      "languages": ["zh"],
+      "family": "multibyte",
+      "fixtures": [
+        {
+          "language": "zh",
+          "split": "validation",
+          "document": "gb18030",
+          "path": "src/test/data/encodings/gb18030"
+        }
+      ]
+    },
+    {
+      "name": "EUC-KR",
+      "iconv": "EUC-KR",
+      "languages": ["ko"],
+      "family": "multibyte",
+      "sourceReplacements": { "똠": "글", "뷁": "자" },
+      "fixtures": [
+        {
+          "language": "ko",
+          "split": "validation",
+          "document": "euc-kr",
+          "path": "src/test/data/encodings/euc_kr"
+        }
+      ]
+    },
+    {
+      "name": "CP949",
+      "iconv": "CP949",
+      "languages": ["ko"],
+      "family": "multibyte",
+      "runtime": false
+    },
     { "name": "ISO-8859-3", "iconv": "ISO-8859-3", "languages": ["mt"] },
     { "name": "ISO-8859-4", "iconv": "ISO-8859-4", "languages": ["lv"] },
     { "name": "ISO-8859-10", "iconv": "ISO-8859-10", "languages": ["is"] },
@@ -452,7 +466,12 @@
       "iconv": "ISO-8859-15",
       "languages": ["fr", "de", "es"]
     },
-    { "name": "ISO-8859-16", "iconv": "ISO-8859-16", "languages": ["ro"] },
+    {
+      "name": "ISO-8859-16",
+      "iconv": "ISO-8859-16",
+      "languages": ["ro"],
+      "sourceSuffix": " Prețul este 10 €."
+    },
     { "name": "CP850", "iconv": "CP850", "languages": ["fr", "de", "es"] },
     { "name": "CP852", "iconv": "CP852", "languages": ["pl"] }
   ]

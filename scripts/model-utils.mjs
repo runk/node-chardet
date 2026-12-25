@@ -2,6 +2,13 @@ import { spawnSync } from 'node:child_process';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {
+  prepareSBCSModels,
+  scoreSBCS,
+  trigrams,
+} from '../src/encoding/sbcs-scoring.ts';
+import { big5, euc_jp, euc_kr, gb_18030, sjis } from '../src/encoding/mbcs.ts';
+import { prepareMBCSModel, scoreMBCS } from '../src/encoding/mbcs-scoring.ts';
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
 const corpus = join(root, 'corpus');
@@ -94,30 +101,6 @@ function byteMapFor(encoding) {
   return byteMap;
 }
 
-function normalizedBytes(buffer, byteMap) {
-  const normalized = [];
-  let ignoreSpace = false;
-  for (const byte of buffer) {
-    const mapped = byteMap[byte];
-    if (mapped !== 0) {
-      if (!(mapped === 0x20 && ignoreSpace)) normalized.push(mapped);
-      ignoreSpace = mapped === 0x20;
-    }
-  }
-  normalized.push(0x20);
-  return normalized;
-}
-
-function trigrams(buffer, byteMap) {
-  const values = [];
-  let trigram = 0;
-  for (const byte of normalizedBytes(buffer, byteMap)) {
-    trigram = ((trigram << 8) + byte) & 0xffffff;
-    values.push(trigram);
-  }
-  return values;
-}
-
 function detectorNgrams(buffers, byteMap) {
   const counts = new Map();
   for (const buffer of buffers) {
@@ -164,48 +147,28 @@ function highByteDistribution(buffers) {
   };
 }
 
-function byteLogLikelihood(buffer, distribution) {
-  const counts = new Map(distribution.counts);
-  const denominator = distribution.total + 128;
-  let highBytes = 0;
-  let likelihood = 0;
-  for (const byte of buffer) {
-    if (byte >= 0x80) {
-      likelihood += Math.log(((counts.get(byte) ?? 0) + 1) / denominator);
-      highBytes += 1;
-    }
+function decodedText(buffer, encodingName) {
+  const encoding = manifest.encodings.find(
+    (candidate) => candidate.name === encodingName,
+  );
+  if (!encoding) throw new Error(`Missing manifest encoding: ${encodingName}`);
+  return iconv(buffer, encoding.iconv, 'UTF-8');
+}
+
+function byteEquivalent(buffer, leftEncoding, rightEncoding) {
+  try {
+    return decodedText(buffer, leftEncoding).equals(
+      decodedText(buffer, rightEncoding),
+    );
+  } catch {
+    return false;
   }
-  return highBytes === 0
-    ? Number.NEGATIVE_INFINITY
-    : Number((likelihood / highBytes).toFixed(12));
-}
-
-function ngramScore(buffer, byteMap, modelNgrams) {
-  const known = new Set(modelNgrams);
-  const values = trigrams(buffer, byteMap);
-  const hits = values.filter((trigram) => known.has(trigram)).length;
-  const rawPercent = hits / values.length;
-  return {
-    confidence: rawPercent > 0.33 ? 98 : Math.floor(rawPercent * 300),
-    hits,
-    total: values.length,
-    hitRate: rawPercent,
-  };
-}
-
-function statisticallyCompetitive(best, candidate) {
-  const variance =
-    (best.hitRate * (1 - best.hitRate)) / best.total +
-    (candidate.hitRate * (1 - candidate.hitRate)) / candidate.total;
-  const margin = 1.96 * Math.sqrt(variance);
-  return best.hitRate - candidate.hitRate <= margin;
 }
 
 function compileSingleByteModels() {
   const models = [];
   for (const encoding of manifest.encodings) {
-    if (encoding.model === false || encoding.fixtures) continue;
-    if (encoding.name === 'CP949') continue;
+    if (encoding.model === false || encoding.family === 'multibyte') continue;
 
     const byteMap = byteMapFor(encoding.iconv);
     const languages = encoding.languages.map((language) => {
@@ -233,68 +196,105 @@ function compileSingleByteModels() {
   return models;
 }
 
+const multibyteRecognisers = new Map([
+  ['Shift_JIS', new sjis()],
+  ['Big5', new big5()],
+  ['EUC-JP', new euc_jp()],
+  ['EUC-KR', new euc_kr()],
+  ['GB18030', new gb_18030()],
+]);
+
+function detectorContext(buffer) {
+  const byteStats = Array(256).fill(0);
+  for (const byte of buffer) byteStats[byte] += 1;
+  return {
+    byteStats,
+    c1Bytes: buffer.some((byte) => byte >= 0x80 && byte <= 0x9f),
+    rawInput: buffer,
+    rawLen: buffer.length,
+    inputBytes: buffer,
+    inputLen: buffer.length,
+  };
+}
+
+function compileMultibyteModels() {
+  return manifest.encodings
+    .filter(
+      (encoding) =>
+        encoding.family === 'multibyte' && encoding.runtime !== false,
+    )
+    .map((encoding) => {
+      const recogniser = multibyteRecognisers.get(encoding.name);
+      if (!recogniser) {
+        throw new Error(`Missing multibyte recogniser: ${encoding.name}`);
+      }
+      if (encoding.languages.length !== 1) {
+        throw new Error(
+          `Expected one language for multibyte model: ${encoding.name}`,
+        );
+      }
+      const language = encoding.languages[0];
+      const frequencies = new Map();
+      let total = 0;
+      for (const row of corpusIndex.filter(
+        (candidate) =>
+          candidate.encoding === encoding.name &&
+          candidate.language === language &&
+          candidate.split === 'train',
+      )) {
+        const buffer = readFileSync(join(generatedCorpus, row.path));
+        const statistics = recogniser.statistics(detectorContext(buffer));
+        if (statistics.invalidCharacters !== 0) {
+          throw new Error(
+            `${encoding.name}/${language}/${row.document} has invalid multibyte characters`,
+          );
+        }
+        for (const value of statistics.multibyteCharacters) {
+          frequencies.set(value, (frequencies.get(value) ?? 0) + 1);
+          total += 1;
+        }
+      }
+      if (total === 0) {
+        throw new Error(`Empty multibyte model: ${encoding.name}/${language}`);
+      }
+      return {
+        encoding: encoding.name,
+        language,
+        total,
+        commonCharacters: [...frequencies]
+          .sort(
+            ([left, leftCount], [right, rightCount]) =>
+              rightCount - leftCount || left - right,
+          )
+          .slice(0, 128)
+          .map(([value]) => value)
+          .sort((left, right) => left - right),
+      };
+    });
+}
+
 function evaluate(models) {
+  const preparedModels = prepareSBCSModels(models);
+  const modelNames = new Set(models.map((model) => model.encoding));
   const tests = corpusIndex.filter(
-    (row) => row.split === 'test' && row.encoding !== 'CP949',
+    (row) => row.split === 'test' && modelNames.has(row.encoding),
   );
   const results = tests.map((test) => {
     const buffer = readFileSync(join(generatedCorpus, test.path));
-    const candidates = models.map((model) => {
-      const languageScores = model.languages.map((language) => ({
-        language: language.language,
-        ...ngramScore(buffer, model.byteMap, language.ngrams),
-        byteLogLikelihood: byteLogLikelihood(buffer, language.highBytes),
-      }));
-      const confidenceScore = Math.max(
-        ...languageScores.map((score) => score.confidence),
-      );
-      const confidenceLanguages = languageScores.filter(
-        (score) => score.confidence === confidenceScore,
-      );
-      confidenceLanguages.sort(
-        (left, right) => right.byteLogLikelihood - left.byteLogLikelihood,
-      );
-      const confidenceLanguage = confidenceLanguages[0];
-      languageScores.sort(
-        (left, right) =>
-          right.byteLogLikelihood - left.byteLogLikelihood ||
-          right.confidence - left.confidence,
-      );
-      return {
-        encoding: model.encoding,
-        confidence: confidenceScore,
-        language: languageScores[0].language,
-        byteLogLikelihood: confidenceLanguage.byteLogLikelihood,
-        hits: confidenceLanguage.hits,
-        total: confidenceLanguage.total,
-        hitRate: confidenceLanguage.hitRate,
-      };
-    });
-    candidates.sort((left, right) => right.confidence - left.confidence);
-    const strongest = candidates[0];
-    const competitive = candidates.filter((candidate) =>
-      statisticallyCompetitive(strongest, candidate),
-    );
-    const competitiveEncodings = new Set(
-      competitive.map((candidate) => candidate.encoding),
-    );
-    competitive.sort(
-      (left, right) =>
-        right.byteLogLikelihood - left.byteLogLikelihood ||
-        right.confidence - left.confidence,
-    );
-    const remaining = candidates.filter(
-      (candidate) => !competitiveEncodings.has(candidate.encoding),
-    );
-    candidates.splice(0, candidates.length, ...competitive, ...remaining);
+    const candidates = scoreSBCS(buffer, preparedModels);
     const predicted = candidates[0];
+    const encodingExact = predicted.encoding === test.encoding;
+    const encodingEquivalent =
+      !encodingExact &&
+      byteEquivalent(buffer, test.encoding, predicted.encoding);
+    const encodingCorrect = encodingExact || encodingEquivalent;
     return {
       expected: { encoding: test.encoding, language: test.language },
       predicted,
-      encodingCorrect: predicted.encoding === test.encoding,
-      languageCorrect:
-        predicted.encoding === test.encoding &&
-        predicted.language === test.language,
+      encodingExact,
+      encodingEquivalent,
+      encodingCorrect,
+      languageCorrect: encodingCorrect && predicted.language === test.language,
       tiedAtTop: candidates.filter(
         (candidate) => candidate.confidence === predicted.confidence,
       ).length,
@@ -313,6 +313,9 @@ function evaluate(models) {
   return {
     summary: {
       tests: results.length,
+      encodingExact: results.filter((result) => result.encodingExact).length,
+      encodingEquivalent: results.filter((result) => result.encodingEquivalent)
+        .length,
       encodingCorrect: results.filter((result) => result.encodingCorrect)
         .length,
       languageCorrect: results.filter((result) => result.languageCorrect)
@@ -320,6 +323,56 @@ function evaluate(models) {
       topScoreTies: results.filter((result) => result.tiedAtTop > 1).length,
     },
     confusion,
+    results,
+  };
+}
+
+function evaluateMultibyte(models) {
+  const preparedModels = models.map((model) => ({
+    model,
+    prepared: prepareMBCSModel(model),
+    recogniser: multibyteRecognisers.get(model.encoding),
+  }));
+  const tests = corpusIndex.filter(
+    (row) =>
+      row.split === 'test' &&
+      models.some((model) => model.encoding === row.encoding),
+  );
+  const results = tests.map((test) => {
+    const buffer = readFileSync(join(generatedCorpus, test.path));
+    const candidates = preparedModels
+      .map(({ model, prepared, recogniser }) => {
+        const score = scoreMBCS(
+          recogniser.statistics(detectorContext(buffer)),
+          prepared,
+        );
+        return {
+          encoding: model.encoding,
+          language: model.language,
+          ...score,
+        };
+      })
+      .sort(
+        (left, right) =>
+          right.confidence - left.confidence ||
+          left.encoding.localeCompare(right.encoding),
+      );
+    return {
+      expected: { encoding: test.encoding, language: test.language },
+      predicted: candidates[0],
+      encodingCorrect: candidates[0].encoding === test.encoding,
+      languageCorrect: candidates[0].language === test.language,
+      candidates,
+    };
+  });
+  return {
+    summary: {
+      tests: results.length,
+      encodingCorrect: results.filter((result) => result.encodingCorrect)
+        .length,
+      languageCorrect: results.filter((result) => result.languageCorrect)
+        .length,
+    },
     results,
   };
 }
@@ -332,9 +385,10 @@ function hex(value, width) {
   return `0x${value.toString(16).padStart(width, '0')}`;
 }
 
-function serializeModels(models) {
+function serializeModels(models, multibyteModels) {
   const lines = [
     '// Generated by npm run models:build. Do not edit manually.',
+    "import type { GeneratedMBCSModel } from './types';",
     '',
     'export const generatedSBCSModels = [',
   ];
@@ -388,18 +442,47 @@ function serializeModels(models) {
     lines.push('  },');
   }
   lines.push('] as const;', '');
+  lines.push(
+    'export const generatedMBCSModels: readonly GeneratedMBCSModel[] = [',
+  );
+  for (const model of multibyteModels) {
+    lines.push('  {');
+    lines.push(`    encoding: ${javascriptString(model.encoding)},`);
+    lines.push(`    language: ${javascriptString(model.language)},`);
+    lines.push(`    total: ${model.total},`);
+    lines.push('    commonCharacters: [');
+    for (let index = 0; index < model.commonCharacters.length; index += 6) {
+      lines.push(
+        `      ${model.commonCharacters
+          .slice(index, index + 6)
+          .map((value) => hex(value, 8))
+          .join(', ')},`,
+      );
+    }
+    lines.push('    ],');
+    lines.push('  },');
+  }
+  lines.push('];', '');
   return lines.join('\n');
 }
 
 export function compileModels() {
   const models = compileSingleByteModels();
-  return { models, report: evaluate(models) };
+  const multibyteModels = compileMultibyteModels();
+  return {
+    models,
+    multibyteModels,
+    report: {
+      ...evaluate(models),
+      multibyte: evaluateMultibyte(multibyteModels),
+    },
+  };
 }
 
 export function buildModels(modelPath, evaluationPath) {
-  const { models, report } = compileModels();
+  const { models, multibyteModels, report } = compileModels();
   mkdirSync(dirname(modelPath), { recursive: true });
   mkdirSync(dirname(evaluationPath), { recursive: true });
-  writeFileSync(modelPath, serializeModels(models));
+  writeFileSync(modelPath, serializeModels(models, multibyteModels));
   writeFileSync(evaluationPath, `${JSON.stringify(report, null, 2)}\n`);
 }
