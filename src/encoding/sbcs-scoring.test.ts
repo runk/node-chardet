@@ -78,4 +78,36 @@ describe('shared SBCS scoring', () => {
       });
     }
   });
+
+  it('uses a total ordering for tied equivalent encoding families', () => {
+    const input = fs.readFileSync(
+      path.join(
+        __dirname,
+        '../../corpus/generated/CP850/es/test/community-garden.bin',
+      ),
+    );
+    const tiedEncodings = new Set([
+      'ISO-8859-1',
+      'ISO-8859-15',
+      'macintosh',
+      'windows-1252',
+    ]);
+    const tied = scoreSBCS(input, preparedModels).filter(({ encoding }) =>
+      tiedEncodings.has(encoding),
+    );
+
+    expect(
+      new Set(
+        tied.map(({ confidence, byteLogLikelihood }) =>
+          JSON.stringify({ confidence, byteLogLikelihood }),
+        ),
+      ).size,
+    ).toBe(1);
+    expect(tied.map(({ encoding }) => encoding)).toEqual([
+      'ISO-8859-1',
+      'ISO-8859-15',
+      'macintosh',
+      'windows-1252',
+    ]);
+  });
 });

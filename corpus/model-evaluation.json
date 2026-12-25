@@ -276,7 +276,7 @@
           "hitRate": 0.19597989949748743
         },
         {
-          "encoding": "windows-1252",
+          "encoding": "ISO-8859-15",
           "language": "es",
           "confidence": 58,
           "byteLogLikelihood": -4.948759890378,
@@ -294,7 +294,7 @@
           "hitRate": 0.19597989949748743
         },
         {
-          "encoding": "ISO-8859-15",
+          "encoding": "windows-1252",
           "language": "es",
           "confidence": 58,
           "byteLogLikelihood": -4.948759890378,

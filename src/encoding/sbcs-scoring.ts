@@ -225,27 +225,30 @@ function candidate(
   };
 }
 
-function family(name: EncodingName) {
-  return equivalentEncodingFamilies.find((value) =>
-    value.includes(name as never),
-  );
-}
-
-function familyPreference(
-  left: SBCSCandidate,
-  right: SBCSCandidate,
+function applyFamilyPreferences(
+  candidates: RankedSBCSCandidate[],
   c1Bytes: boolean,
 ) {
-  const leftFamily = family(left.encoding);
-  if (!leftFamily || leftFamily !== family(right.encoding)) return 0;
-  const preferred =
-    leftFamily[0] === 'ISO-8859-13' || c1Bytes
-      ? [...leftFamily].reverse()
-      : [...leftFamily];
-  return (
-    preferred.indexOf(left.encoding as never) -
-    preferred.indexOf(right.encoding as never)
-  );
+  for (const family of equivalentEncodingFamilies) {
+    const preferred =
+      family[0] === 'ISO-8859-13' || c1Bytes
+        ? [...family].reverse()
+        : [...family];
+    const familyCandidates = candidates
+      .filter(({ encoding }) => family.includes(encoding as never))
+      .sort(
+        (left, right) =>
+          preferred.indexOf(left.encoding as never) -
+          preferred.indexOf(right.encoding as never),
+      );
+    let familyIndex = 0;
+    for (let index = 0; index < candidates.length; index += 1) {
+      if (family.includes(candidates[index].encoding as never)) {
+        candidates[index] = familyCandidates[familyIndex];
+        familyIndex += 1;
+      }
+    }
+  }
 }
 
 export function scoreSBCS(
@@ -289,11 +292,11 @@ export function scoreSBCS(
   const competitiveNames = new Set(competitive.map((value) => value.encoding));
   competitive.sort(
     (left, right) =>
-      familyPreference(left, right, c1Bytes) ||
       right.byteLogLikelihood - left.byteLogLikelihood ||
       right.confidence - left.confidence ||
       left.modelIndex - right.modelIndex,
   );
+  applyFamilyPreferences(competitive, c1Bytes);
   const remaining = candidates.filter(
     (value) => !competitiveNames.has(value.encoding),
   );
