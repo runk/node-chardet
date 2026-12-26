@@ -20,6 +20,16 @@ describe('Unicode', () => {
     expect(chardet.detectFileSync(base + '/utf32be')).toBe('UTF-32BE');
   });
 
+  it.each([
+    ['one byte', Buffer.from('é', 'latin1')],
+    ['two bytes', Buffer.from([0xe4, 0xe0])],
+    ['three bytes', Buffer.from([0x00, 0x00, 0x00])],
+  ])('should not list UTF-32 for %s', (_name, buffer) => {
+    const names = chardet.analyse(buffer).map((m) => m.name);
+    expect(names).not.toContain('UTF-32LE');
+    expect(names).not.toContain('UTF-32BE');
+  });
+
   describe('UTF-16 without a BOM', () => {
     const encode = (text: string, bigEndian = false) => {
       const buffer = Buffer.from(text, 'utf16le');

@@ -93,7 +93,7 @@ class UTF_32 implements Recogniser, WithGetChar {
       numInvalid = 0,
       hasBOM = false,
       confidence = 0;
-    const limit = (det.rawLen / 4) * 4;
+    const limit = Math.floor(det.rawLen / 4) * 4;
     const input = det.rawInput;
 
     if (limit == 0) {
